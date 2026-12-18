@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="hy" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Սամվել Վարդանյանի բանակի քեֆ | Հրավիրատոմս</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Armenian & Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Armenian:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            armenian: ['"Noto Sans Armenian"', 'sans-serif'],
+            serifAccent: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#0b0e0d',
+            charcoal: '#121715',
+            forest: '#18221d',
+            olive: '#3b4a36',
+            gold: '#d4af37',
+            goldLight: '#f3d879',
+            goldDark: '#9e7d1c',
+            sand: '#efe8d5',
+          },
+          boxShadow: {
+            goldGlow: '0 0 38px rgba(212, 175, 55, 0.28)',
+            goldIntense: '0 10px 40px -6px rgba(212, 175, 55, 0.45)',
+            cardDeep: '0 26px 68px rgba(0, 0, 0, 0.72)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE & LUXURY-TACTICAL EDITORIAL STYLING
+       ===================================================================== */
+    :root {
+      --gold-1: #fff2bd;
+      --gold-2: #d4af37;
+      --gold-3: #f7e199;
+      --gold-4: #9e7d1c;
+    }
+
+    body {
+      font-family: 'Noto Sans Armenian', sans-serif;
+      background-color: #0b0e0d;
+      color: #f6f3ea;
+      overflow-x: hidden;
+    }
+
+    .bg-tactical-grid {
+      background-color: #0b0e0d;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 56%),
+        radial-gradient(circle at 86% 24%, rgba(59, 74, 54, 0.32), transparent 46%),
+        radial-gradient(circle at 14% 72%, rgba(212, 175, 55, 0.08), transparent 48%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Metallic Gold Text & Foil Sheen */
+    .gold-gradient-text {
+      background: linear-gradient(
+        125deg,
+        var(--gold-1) 0%,
+        var(--gold-2) 38%,
+        var(--gold-3) 62%,
+        var(--gold-4) 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldTextShimmer 6.5s ease-in-out infinite;
+    }
+
+    @keyframes goldTextShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Glassmorphism Cards with Subtle Top Gold Rim */
+    .glass-panel {
+      position: relative;
+      background: linear-gradient(155deg, rgba(24, 34, 29, 0.84), rgba(13, 17, 15, 0.94));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(243, 216, 121, 0.35), transparent 45%, rgba(212, 175, 55, 0.14));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Shimmering CTA Button Sweep */
+    .btn-gold-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -130%;
+      width: 65%;
+      height: 180%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.48),
+        transparent
+      );
+      transform: skewX(-24deg);
+      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-gold-shimmer:hover::after {
+      left: 155%;
+    }
+
+    /* Ambient Bokeh Light Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+    }
+
+    .orb-gold {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.28), transparent 70%);
+      animation: orbDriftA 12s ease-in-out infinite;
+    }
+
+    .orb-olive {
+      width: 380px;
+      height: 380px;
+      top: 24%;
+      right: -110px;
+      background: radial-gradient(circle, rgba(93, 118, 79, 0.34), transparent 70%);
+      animation: orbDriftB 15s ease-in-out infinite;
+    }
+
+    .orb-ember {
+      width: 300px;
+      height: 300px;
+      bottom: 8%;
+      left: -90px;
+      background: radial-gradient(circle, rgba(180, 138, 34, 0.22), transparent 70%);
+      animation: orbDriftC 14s ease-in-out infinite;
+    }
+
+    @keyframes orbDriftA {
+      0%, 100% { transform: translate(-50%, 0px) scale(1); }
+      50% { transform: translate(-46%, 26px) scale(1.08); }
+    }
+
+    @keyframes orbDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-24px, -28px) scale(1.06); }
+    }
+
+    @keyframes orbDriftC {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(26px, -20px) scale(1.1); }
+    }
+
+    /* =====================================================================
+       ENVELOPE OPENING OVERLAY & 3D FOIL INTERACTION
+       ===================================================================== */
+    #envelope-overlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #envelope-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      perspective: 1500px;
+    }
+
+    .envelope-box-idle {
+      animation: envelopeBreathing 3.6s ease-in-out infinite;
+    }
+
+    @keyframes envelopeBreathing {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow: 0 26px 68px rgba(0, 0, 0, 0.72), 0 0 0 rgba(212, 175, 55, 0);
+      }
+      50% {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 0 32px 76px rgba(0, 0, 0, 0.78), 0 0 38px rgba(212, 175, 55, 0.24);
+      }
+    }
+
+    .envelope-foil-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(243, 216, 121, 0.14) 45%,
+        rgba(255, 242, 189, 0.26) 50%,
+        rgba(243, 216, 121, 0.14) 55%,
+        transparent 80%
+      );
+      background-size: 240% 100%;
+      animation: foilSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    @keyframes foilSweep {
+      0% { background-position: 180% 0; }
+      55%, 100% { background-position: -80% 0; }
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.98s cubic-bezier(0.36, 0, 0.18, 1);
+      z-index: 20;
+    }
+
+    .envelope-open {
+      animation: none !important;
+    }
+
+    .envelope-open .envelope-foil-sweep {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    .envelope-letter {
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s, box-shadow 0.95s ease 0.24s;
+    }
+
+    .envelope-open .envelope-letter {
+      transform: translateY(-48px) scale(1.035);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .wax-seal {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .envelope-open .wax-seal {
+      transform: scale(0.3);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       SCROLL REVEALS, COUNTDOWN DIGIT POP & PORTRAIT SHEEN
+       ===================================================================== */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .digit-tick {
+      animation: digitPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes digitPop {
+      0% {
+        transform: translateY(-5px) scale(0.94);
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.6s ease-in-out infinite;
+    }
+
+    /* Portrait Metallic Sheen Sweep */
+    .portrait-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(243, 216, 121, 0.18) 48%,
+        rgba(255, 250, 224, 0.28) 50%,
+        rgba(243, 216, 121, 0.14) 52%,
+        transparent 70%
+      );
+      transform: translateX(-135%);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #portrait-card:hover .portrait-sheen {
+      transform: translateX(135%);
+    }
+
+    /* Modal Smooth Transition */
+    #map-modal {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #map-modal.modal-active {
+      opacity: 1;
+    }
+
+    #map-modal .modal-panel {
+      transform: scale(0.94) translateY(12px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    #map-modal.modal-active .modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Sparkle / Star Burst Particles */
+    .spark-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: sparkBurst var(--dur, 1.35s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 60px), var(--ty, -120px)) scale(0.15) rotate(260deg);
+      }
+    }
+
+    /* Respect Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.08ms !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-tactical-grid min-h-screen selection:bg-gold/30 selection:text-goldLight">
+
+  <!-- Ambient Bokeh Light Orbs -->
+  <div class="ambient-orb orb-gold" aria-hidden="true"></div>
+  <div class="ambient-orb orb-olive" aria-hidden="true"></div>
+  <div class="ambient-orb orb-ember" aria-hidden="true"></div>
+
+  <!-- Fine Drifting Gold Dust Canvas -->
+  <canvas
+    id="ambient-gold-canvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-[2]"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ENVELOPE OPENING ANIMATION OVERLAY                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="envelope-overlay"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 py-8 bg-[#070a09]/95 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Հրավիրատոմսի ծրար"
+  >
+    <!-- Decorative subtle corner brackets -->
+    <div class="pointer-events-none absolute inset-4 sm:inset-8 border border-gold/20 rounded-3xl">
+      <span class="hidden sm:block absolute -top-[1px] -left-[1px] w-7 h-7 border-t-2 border-l-2 border-goldLight rounded-tl-2xl"></span>
+      <span class="hidden sm:block absolute -top-[1px] -right-[1px] w-7 h-7 border-t-2 border-r-2 border-goldLight rounded-tr-2xl"></span>
+      <span class="hidden sm:block absolute -bottom-[1px] -left-[1px] w-7 h-7 border-b-2 border-l-2 border-goldLight rounded-bl-2xl"></span>
+      <span class="hidden sm:block absolute -bottom-[1px] -right-[1px] w-7 h-7 border-b-2 border-r-2 border-goldLight rounded-br-2xl"></span>
+    </div>
+
+    <div class="envelope-wrapper w-full max-w-md flex flex-col items-center relative z-10">
+      <!-- Top dispatch label -->
+      <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold/90 mb-5 text-center font-semibold">
+        Հատուկ Հրավիրատոմս • Բանակի Քեֆ
+      </p>
+
+      <!-- Interactive Envelope -->
+      <div
+        id="envelope-box"
+        onclick="openInvitationEnvelope()"
+        class="envelope-box-idle relative w-full h-64 sm:h-72 rounded-2xl cursor-pointer select-none group"
+      >
+        <!-- Foil shimmer sweep across envelope -->
+        <div class="envelope-foil-sweep"></div>
+
+        <!-- Envelope Back Body -->
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#202b23] via-[#151d18] to-[#0d120f] border border-gold/50 overflow-hidden">
+          <!-- Inner subtle gold filigree line -->
+          <div class="absolute inset-3 rounded-xl border border-gold/25 pointer-events-none"></div>
+        </div>
+
+        <!-- Rising Letter Preview Inside Envelope -->
+        <div class="envelope-letter absolute inset-x-4 sm:inset-x-6 top-6 bottom-4 rounded-xl bg-gradient-to-b from-[#fdf9ef] via-[#f7efd9] to-[#ebdcb8] text-[#171c19] p-5 flex flex-col items-center justify-center text-center shadow-lg z-10 border border-gold/60">
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#7b6014] font-bold mb-1">
+            Սիրով հրավիրում ենք
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#121814] leading-snug">
+            Սամվել Վարդանյանի<br />բանակի քեֆին
+          </h2>
+          <div class="w-14 h-[1.5px] bg-gradient-to-r from-transparent via-[#b68d23] to-transparent my-2.5"></div>
+          <p class="text-xs sm:text-sm font-bold text-[#3c4838]">
+            17 հունվար 2027 • 17:30
+          </p>
+          <p class="text-xs text-[#594613] mt-0.5 font-semibold">
+            Ալգա էլիտ
+          </p>
+        </div>
+
+        <!-- Left, Right & Bottom Pocket Flaps -->
+        <svg
+          class="absolute inset-0 w-full h-full z-15 pointer-events-none rounded-2xl"
+          viewBox="0 0 400 280"
+          preserveAspectRatio="none"
+        >
+          <!-- Left flap -->
+          <polygon points="0,0 215,148 0,280" fill="#17211b" stroke="rgba(212,175,55,0.38)" stroke-width="1.2" />
+          <!-- Right flap -->
+          <polygon points="400,0 185,148 400,280" fill="#131c17" stroke="rgba(212,175,55,0.38)" stroke-width="1.2" />
+          <!-- Bottom flap -->
+          <polygon points="0,280 200,122 400,280" fill="#1c2720" stroke="rgba(212,175,55,0.5)" stroke-width="1.5" />
+        </svg>
+
+        <!-- Top Triangle Flap (Opens on click) -->
+        <svg
+          class="envelope-flap absolute top-0 left-0 w-full h-[56%] pointer-events-none"
+          viewBox="0 0 400 160"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#29382e" />
+              <stop offset="55%" stop-color="#1d2821" />
+              <stop offset="100%" stop-color="#141c17" />
+            </linearGradient>
+          </defs>
+          <polygon
+            points="0,0 400,0 200,154"
+            fill="url(#flapGrad)"
+            stroke="rgba(243,216,121,0.62)"
+            stroke-width="1.8"
+          />
+        </svg>
+
+        <!-- Wax / Gold Crest Seal in Center -->
+        <div class="wax-seal absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30">
+          <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-gradient-to-br from-goldLight via-gold to-goldDark p-[2px] shadow-[0_8px_28px_rgba(212,175,55,0.52)] group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-gradient-to-br from-[#2d2309] via-[#1c1607] to-[#110d04] flex flex-col items-center justify-center border border-goldLight/45">
+              <!-- Star Emblem SVG -->
+              <svg class="w-7 h-7 text-goldLight" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" />
+              </svg>
+              <span class="text-[9px] font-bold tracking-wider text-goldLight uppercase mt-0.5">Ս • Վ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button below Envelope -->
+      <button
+        type="button"
+        onclick="openInvitationEnvelope()"
+        class="btn-gold-shimmer mt-7 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold text-[#111512] font-bold text-sm sm:text-base shadow-goldIntense hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span>Բացել հրավիրատոմսը</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN INVITATION CONTENT                                            -->
+  <!-- ===================================================================== -->
+  <div id="main-invitation" class="relative z-10">
+    <!-- Top Subtle Bar with Replay Envelope Button -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-forest/55 border border-gold/20 text-xs sm:text-sm text-sand/85 tracking-wide">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-goldLight opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+        </span>
+        <span>Պաշտոնական Հրավիրատոմս</span>
+      </div>
+
+      <button
+        type="button"
+        onclick="replayEnvelope()"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-goldLight bg-forest/75 hover:bg-forest border border-gold/35 hover:border-gold/60 active:scale-95 transition cursor-pointer"
+        title="Կրկին բացել ծրարը"
+      >
+        <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Ծրարի անիմացիա</span>
+      </button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14 md:pt-10 md:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Left Column: Event Title, Details & Countdown -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal-item">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-olive/40 border border-gold/40 text-goldLight text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5 animate-float-slow shadow-[0_0_24px_rgba(212,175,55,0.14)]">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" />
+            </svg>
+            <span>ԲԱՐԻ ՎԵՐԱԴԱՐՁ ՏՈՒՆ՝ ՍԱՄՎԵԼ ՎԱՐԴԱՆՅԱՆ</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl xl:text-6xl font-black leading-[1.18] tracking-tight mb-5">
+            <span class="gold-gradient-text">Սամվել Վարդանյանի</span><br />
+            <span class="text-sand">բանակի քեֆ</span>
+          </h1>
+
+          <p class="text-sand/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            Սիրելի՛ ընկեր, բարեկամ և հարազատ, մեր Սամվելը վերադառնում է բանակից։ Պարտքը կատարված է, սպասումը՝ հետևում։ Եկեք միասին դիմավորենք նրան ու մի լավ ուրախանանք։ Սպասում ենք բոլորիդ՝ 17 հունվարի, 2027 թ., ժամը 17:30-ին, «Ալգա էլիտ» սրահում։
+          </p>
+
+          <!-- Key Event Info Cards (Date, Time, Venue) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-8 text-left">
+            <!-- Date -->
+            <div class="glass-panel rounded-2xl p-4 hover:border-gold/55 hover:-translate-y-1 hover:shadow-goldGlow">
+              <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-wider mb-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ամսաթիվ</span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white">17 հունվար 2027</p>
+            </div>
+
+            <!-- Time -->
+            <div class="glass-panel rounded-2xl p-4 hover:border-gold/55 hover:-translate-y-1 hover:shadow-goldGlow">
+              <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-wider mb-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Ժամը</span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white">17:30</p>
+            </div>
+
+            <!-- Venue -->
+            <div class="glass-panel rounded-2xl p-4 hover:border-gold/55 hover:-translate-y-1 hover:shadow-goldGlow">
+              <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-wider mb-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Վայրը</span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white">Ալգա էլիտ</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Register & Directions -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-9">
+            <a
+              href="#rsvp-section"
+              class="btn-gold-shimmer inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold via-goldLight to-gold text-[#101411] font-bold text-sm sm:text-base shadow-goldIntense hover:brightness-110 active:scale-[0.98] transition"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Գրանցվել հիմա</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="openMapModal()"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest/85 hover:bg-forest text-goldLight border border-gold/40 hover:border-gold/70 font-semibold text-sm sm:text-base active:scale-[0.98] transition cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span>Ալգա էլիտ • Քարտեզ</span>
+            </button>
+          </div>
+
+          <!-- Live Countdown Timer to 17 Jan 2027 17:30 -->
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 max-w-xl mx-auto lg:mx-0">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <p class="text-xs uppercase tracking-[0.2em] text-gold/95 font-semibold">
+                Մինչև միջոցառման մեկնարկը
+              </p>
+              <span id="cd-progress-label" class="text-[11px] font-semibold text-goldLight/85">
+                17.01.2027 • 17:30
+              </span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center mb-3.5">
+              <div class="bg-obsidian/75 rounded-xl py-2.5 px-1 border border-gold/20">
+                <span id="cd-days" class="block text-xl sm:text-2xl md:text-3xl font-extrabold gold-gradient-text">00</span>
+                <span class="text-[11px] sm:text-xs text-sand/75">Օր</span>
+              </div>
+              <div class="bg-obsidian/75 rounded-xl py-2.5 px-1 border border-gold/20">
+                <span id="cd-hours" class="block text-xl sm:text-2xl md:text-3xl font-extrabold gold-gradient-text">00</span>
+                <span class="text-[11px] sm:text-xs text-sand/75">Ժամ</span>
+              </div>
+              <div class="bg-obsidian/75 rounded-xl py-2.5 px-1 border border-gold/20">
+                <span id="cd-minutes" class="block text-xl sm:text-2xl md:text-3xl font-extrabold gold-gradient-text">00</span>
+                <span class="text-[11px] sm:text-xs text-sand/75">Րոպե</span>
+              </div>
+              <div class="bg-obsidian/75 rounded-xl py-2.5 px-1 border border-gold/20">
+                <span id="cd-seconds" class="block text-xl sm:text-2xl md:text-3xl font-extrabold gold-gradient-text">00</span>
+                <span class="text-[11px] sm:text-xs text-sand/75">Վայրկյան</span>
+              </div>
+            </div>
+
+            <!-- Subtle Golden Progress Bar -->
+            <div class="w-full h-1.5 rounded-full bg-obsidian/90 overflow-hidden border border-gold/15">
+              <div
+                id="cd-progress-bar"
+                class="h-full rounded-full bg-gradient-to-r from-goldDark via-gold to-goldLight transition-all duration-700"
+                style="width: 15%;"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Military/Tactical Portrait Card -->
+        <div class="lg:col-span-5 reveal-item" style="transition-delay: 120ms;">
+          <div
+            id="portrait-card"
+            class="relative mx-auto max-w-sm sm:max-w-md rounded-3xl p-2.5 sm:p-3 bg-gradient-to-b from-gold/65 via-olive/55 to-gold/30 shadow-cardDeep transition-transform duration-300 ease-out"
+          >
+            <div class="relative rounded-2xl overflow-hidden bg-charcoal aspect-[3/4] border border-gold/35">
+              <!-- Metallic sheen sweep -->
+              <div class="portrait-sheen"></div>
+
+              <img
+                src="изображение_viber_2026-12-18_19-37-01-166.jpg"
+                alt="Սամվել Վարդանյան"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/18221d/d4af37?text=%D5%8D%D5%A1%D5%B4%D5%BE%D5%A5%D5%AC+%D5%8E%D5%A1%D6%80%D5%A4%D5%A1%D5%B6%D5%B5%D5%A1%D5%B6';"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+              />
+
+              <!-- Subtle dark gradient vignette at bottom for legibility -->
+              <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080b09] via-[#080b09]/78 to-transparent pointer-events-none"></div>
+
+              <!-- Top badge -->
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-20">
+                <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/40 text-[11px] font-semibold tracking-wider text-goldLight uppercase">
+                  Սամվել Վարդանյան
+                </span>
+                <span class="w-8 h-8 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold shadow-[0_0_16px_rgba(212,175,55,0.28)]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Bottom Caption -->
+              <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-left pointer-events-none z-20">
+                <p class="text-xs uppercase tracking-[0.2em] text-goldLight/95 font-semibold mb-1">
+                  ԲԱՐԻ ՎԵՐԱԴԱՐՁ ՏՈՒՆ՝ ՍԱՄՎԵԼ ՎԱՐԴԱՆՅԱՆ
+                </p>
+                <p class="text-sm sm:text-base font-bold text-white">
+                  17 հունվար 2027 • Ալգա էլիտ • 17:30
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. RSVP / TELEGRAM REGISTRATION SECTION                               -->
+    <!-- ===================================================================== -->
+    <section id="rsvp-section" class="max-w-3xl mx-auto px-4 sm:px-6 pb-24">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-cardDeep reveal-item">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/35 text-goldLight text-xs font-semibold tracking-wider uppercase mb-3">
+            Հյուրերի Գրանցում
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+            Հաստատե՛ք Ձեր մասնակցությունը
+          </h2>
+          <p class="text-sand/80 text-sm sm:text-base">
+            Լրացրեք տվյալները, և գրանցումն անմիջապես կուղարկվի Telegram-ով։
+          </p>
+        </div>
+
+        <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-5">
+          <!-- Full Name -->
+          <div>
+            <label for="guest-name" class="block text-sm font-semibold text-sand mb-2">
+              Անուն Ազգանուն <span class="text-gold">*</span>
+            </label>
+            <input
+              type="text"
+              id="guest-name"
+              name="guestName"
+              required
+              placeholder="Օրինակ՝ Արամ Պետրոսյան"
+              class="w-full px-4 py-3.5 rounded-xl bg-obsidian/85 border border-gold/25 text-white placeholder-sand/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition text-sm sm:text-base"
+            />
+          </div>
+
+          <!-- Number of Guests / +1s & Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="guest-count" class="block text-sm font-semibold text-sand mb-2">
+                Հյուրերի քանակը / Ուղեկցողներ <span class="text-gold">*</span>
+              </label>
+              <select
+                id="guest-count"
+                name="guestCount"
+                onchange="toggleCustomGuestCount()"
+                class="w-full px-4 py-3.5 rounded-xl bg-obsidian/85 border border-gold/25 text-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition text-sm sm:text-base"
+              >
+                <option value="1 հոգի">1 հոգի</option>
+                <option value="2 հոգի (+1)">2 հոգի (+1)</option>
+                <option value="3 հոգի (+2)">3 հոգի (+2)</option>
+                <option value="4 հոգի">4 հոգի</option>
+                <option value="4+ հոգի">4+ հոգի (նշել մեկնաբանությունում)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="guest-status" class="block text-sm font-semibold text-sand mb-2">
+                Մասնակցության կարգավիճակ
+              </label>
+              <select
+                id="guest-status"
+                name="guestStatus"
+                class="w-full px-4 py-3.5 rounded-xl bg-obsidian/85 border border-gold/25 text-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition text-sm sm:text-base"
+              >
+                <option value="Անպայման կմասնակցեմ">Անպայման կմասնակցեմ</option>
+                <option value="չեմ կարող գալ">չեմ կարող գալ</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Optional Note / Wish -->
+          <div>
+            <label for="guest-note" class="block text-sm font-semibold text-sand mb-2">
+              Նշում / Մաղթանք Սամվելին <span class="text-sand/50 font-normal">(ըստ ցանկության)</span>
+            </label>
+            <textarea
+              id="guest-note"
+              name="guestNote"
+              rows="3"
+              placeholder="Գրեք Ձեր բարեմաղթանքը կամ հավելյալ նշումը..."
+              class="w-full px-4 py-3.5 rounded-xl bg-obsidian/85 border border-gold/25 text-white placeholder-sand/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition text-sm sm:text-base resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            id="submit-btn"
+            class="btn-gold-shimmer w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold via-goldLight to-gold text-[#101411] font-extrabold text-base shadow-goldIntense hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <svg id="submit-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            <span id="submit-text">Գրանցվել</span>
+          </button>
+
+          <!-- Feedback Message Box (Success / Error) -->
+          <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed border"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VENUE / DIRECTIONS MODAL (Ալգա էլիտ)                                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="map-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Ալգա էլիտ քարտեզ և հասցե"
+  >
+    <div class="modal-panel glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-7 border border-gold/40 shadow-cardDeep relative">
+      <button
+        type="button"
+        onclick="closeMapModal()"
+        aria-label="Փակել"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-forest border border-gold/30 flex items-center justify-center text-sand hover:text-gold active:scale-95 transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Միջոցառման վայրը</span>
+      <h3 class="text-2xl font-extrabold text-white mt-1 mb-2">Ալգա էլիտ</h3>
+      <p class="text-sm text-sand/85 mb-4">
+        Հասցե՝ Քոչինյան փողոց, Երևան • 17 հունվար 2027, ժամը՝ 17:30
+      </p>
+
+      <!-- Embedded Map Preview -->
+      <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-gold/30 bg-obsidian mb-5">
+        <iframe
+          title="Ալգա էլիտ քարտեզ"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=%D4%B1%D5%AC%D5%A3%D5%A1+%D5%A7%D5%AC%D5%AB%D5%BF+%D4%B5%D6%80%D6%87%D5%A1%D5%B6&output=embed"
+        ></iframe>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=%D4%B1%D5%AC%D5%A3%D5%A1+%D5%A7%D5%AC%D5%AB%D5%BF+%D4%B5%D6%80%D6%87%D5%A1%D5%B6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold-shimmer flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-gradient-to-r from-gold via-goldLight to-gold text-[#101411] font-bold text-sm hover:brightness-110 transition"
+        >
+          <span>Բացել Google Maps-ում</span>
+          <span>↗</span>
+        </a>
+        <button
+          type="button"
+          onclick="closeMapModal()"
+          class="py-3 px-5 rounded-xl bg-obsidian/85 hover:bg-forest border border-gold/30 text-sand font-semibold text-sm active:scale-95 transition cursor-pointer"
+        >
+          Փակել
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: AMBIENT DUST, ENVELOPE, COUNTDOWN, MODAL & TELEGRAM RSVP -->
+  <!-- ===================================================================== -->
+  <script>
+    // Telegram Bot Configuration
+    const TELEGRAM_BOT_TOKEN = "9035830427:AAE7mSD9UbcA5qe1D5iG3RsHqQoq3C7jdtY";
+    const TELEGRAM_CHAT_ID = "5711988101";
+
+    // Target Event Date & Time: January 17, 2027 at 17:30 (Armenia Time +04:00)
+    const EVENT_TIMESTAMP = new Date("2027-01-17T17:30:00+04:00").getTime();
+    // Reference start window for progress indicator (~60 days prior to event)
+    const WINDOW_START_TIMESTAMP = EVENT_TIMESTAMP - 60 * 24 * 60 * 60 * 1000;
+
+    let isEnvelopeOpening = false;
+    let lastCountdownValues = { days: "", hours: "", minutes: "", seconds: "" };
+
+    /**
+     * Lightweight ambient gold dust particle canvas respecting reduced motion.
+     */
+    function initAmbientGoldCanvas() {
+      const canvas = document.getElementById("ambient-gold-canvas");
+      if (!canvas) return;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const particleCount = window.innerWidth < 640 ? 24 : 44;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticle(randomY = true) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 12,
+          radius: Math.random() * 1.9 + 0.6,
+          speedY: -(Math.random() * 0.28 + 0.08),
+          driftX: (Math.random() - 0.5) * 0.25,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: Math.random() * 0.02 + 0.008,
+          baseAlpha: Math.random() * 0.45 + 0.14,
+        };
+      }
+
+      resizeCanvas();
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(createParticle(true));
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      function renderDust() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.speedY;
+          p.x += p.driftX + Math.sin(p.phase) * 0.12;
+          p.phase += p.twinkleSpeed;
+
+          if (p.y < -14) {
+            particles[i] = createParticle(false);
+            continue;
+          }
+          if (p.x < -14) p.x = width + 14;
+          if (p.x > width + 14) p.x = -14;
+
+          const alpha = Math.max(0.04, p.baseAlpha + Math.sin(p.phase) * 0.14);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 216, 121, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(renderDust);
+      }
+
+      requestAnimationFrame(renderDust);
+    }
+
+    /**
+     * Opens the envelope with a smooth 3D flap rotation, rising invitation card,
+     * multi-layered golden sparkle & star burst particles, and overlay fade-out.
+     */
+    function openInvitationEnvelope() {
+      if (isEnvelopeOpening) return;
+      isEnvelopeOpening = true;
+
+      const envelopeBox = document.getElementById("envelope-box");
+      const overlay = document.getElementById("envelope-overlay");
+
+      if (envelopeBox) {
+        envelopeBox.classList.add("envelope-open");
+      }
+
+      spawnGoldenSparks();
+
+      setTimeout(() => {
+        if (overlay) {
+          overlay.classList.add("hidden-overlay");
+        }
+        triggerScrollReveals();
+        isEnvelopeOpening = false;
+      }, 980);
+    }
+
+    /**
+     * Allows replaying the envelope opening animation from the header button.
+     */
+    function replayEnvelope() {
+      const envelopeBox = document.getElementById("envelope-box");
+      const overlay = document.getElementById("envelope-overlay");
+
+      if (envelopeBox) {
+        envelopeBox.classList.remove("envelope-open");
+      }
+      if (overlay) {
+        overlay.classList.remove("hidden-overlay");
+      }
+      isEnvelopeOpening = false;
+    }
+
+    /**
+     * Creates celebratory golden & olive-gold spark particles around the viewport center.
+     */
+    function spawnGoldenSparks() {
+      const colors = ["#f3d879", "#d4af37", "#fff2bd", "#9db87b"];
+      const count = 42;
+
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark-particle";
+
+        const isStar = i % 5 === 0;
+        const size = isStar ? Math.floor(Math.random() * 6) + 9 : Math.floor(Math.random() * 7) + 4;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const distance = Math.floor(Math.random() * 210) + 75;
+        const tx = Math.cos(angle) * distance + "px";
+        const ty = Math.sin(angle) * distance - 45 + "px";
+        const dur = (Math.random() * 0.65 + 0.95).toFixed(2) + "s";
+
+        spark.style.width = size + "px";
+        spark.style.height = size + "px";
+        spark.style.left = "50%";
+        spark.style.top = "50%";
+        spark.style.setProperty("--tx", tx);
+        spark.style.setProperty("--ty", ty);
+        spark.style.setProperty("--dur", dur);
+
+        if (isStar) {
+          spark.innerHTML = `<svg viewBox="0 0 24 24" fill="${colors[i % colors.length]}" class="w-full h-full"><path d="M12 2L14.7 8.8L22 9.4L16.4 14.1L18.1 21.2L12 17.4L5.9 21.2L7.6 14.1L2 9.4L9.3 8.8L12 2Z"/></svg>`;
+        } else {
+          spark.style.borderRadius = "9999px";
+          spark.style.backgroundColor = colors[i % colors.length];
+          spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        }
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => {
+          spark.remove();
+        }, 1700);
+      }
+    }
+
+    /**
+     * Helper to update a countdown digit element with a subtle tick animation on change.
+     */
+    function setCountdownDigit(el, key, newValue) {
+      if (!el) return;
+      if (lastCountdownValues[key] !== newValue) {
+        lastCountdownValues[key] = newValue;
+        el.textContent = newValue;
+        el.classList.remove("digit-tick");
+        void el.offsetWidth; // trigger reflow for smooth replay
+        el.classList.add("digit-tick");
+      }
+    }
+
+    /**
+     * Updates the live countdown timer and progress bar toward 17 հունվար 2027, 17:30.
+     */
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = EVENT_TIMESTAMP - now;
+
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minutesEl = document.getElementById("cd-minutes");
+      const secondsEl = document.getElementById("cd-seconds");
+      const progressBar = document.getElementById("cd-progress-bar");
+
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      if (diff <= 0) {
+        setCountdownDigit(daysEl, "days", "00");
+        setCountdownDigit(hoursEl, "hours", "00");
+        setCountdownDigit(minutesEl, "minutes", "00");
+        setCountdownDigit(secondsEl, "seconds", "00");
+        if (progressBar) progressBar.style.width = "100%";
+        return;
+      }
+
+      const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      const minutes = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      const seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+      setCountdownDigit(daysEl, "days", days);
+      setCountdownDigit(hoursEl, "hours", hours);
+      setCountdownDigit(minutesEl, "minutes", minutes);
+      setCountdownDigit(secondsEl, "seconds", seconds);
+
+      if (progressBar) {
+        const totalWindow = Math.max(1, EVENT_TIMESTAMP - WINDOW_START_TIMESTAMP);
+        const elapsed = Math.min(totalWindow, Math.max(0, now - WINDOW_START_TIMESTAMP));
+        const pct = Math.min(100, Math.max(6, (elapsed / totalWindow) * 100));
+        progressBar.style.width = `${pct.toFixed(1)}%`;
+      }
+    }
+
+    /**
+     * IntersectionObserver for smooth staggered scroll reveal animations.
+     */
+    function initScrollReveals() {
+      const items = document.querySelectorAll(".reveal-item");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      items.forEach((el) => observer.observe(el));
+      triggerScrollReveals();
+    }
+
+    function triggerScrollReveals() {
+      document.querySelectorAll(".reveal-item").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    /**
+     * Subtle 3D perspective tilt hover effect on the portrait card for desktop pointers.
+     */
+    function initPortraitTilt() {
+      const card = document.getElementById("portrait-card");
+      if (!card) return;
+
+      card.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(950px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(950px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+      });
+    }
+
+    /**
+     * Smooth Map modal open/close helpers.
+     */
+    function openMapModal() {
+      const modal = document.getElementById("map-modal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        modal.classList.add("modal-active");
+      });
+    }
+
+    function closeMapModal() {
+      const modal = document.getElementById("map-modal");
+      if (!modal) return;
+      modal.classList.remove("modal-active");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 300);
+    }
+
+    function toggleCustomGuestCount() {
+      const selectEl = document.getElementById("guest-count");
+      const noteEl = document.getElementById("guest-note");
+      if (!selectEl || !noteEl) return;
+
+      if (selectEl.value === "4+ հոգի" && !noteEl.value.trim()) {
+        noteEl.placeholder = "Խնդրում ենք նշել հյուրերի հստակ քանակը...";
+      }
+    }
+
+    /**
+     * Displays feedback messages inside the form without using alert().
+     */
+    function showFeedback(type, messageHtml) {
+      const box = document.getElementById("form-feedback");
+      if (!box) return;
+
+      box.classList.remove(
+        "hidden",
+        "bg-emerald-950/75",
+        "border-emerald-500/45",
+        "text-emerald-200",
+        "bg-amber-950/75",
+        "border-amber-500/45",
+        "text-amber-200",
+        "bg-rose-950/75",
+        "border-rose-500/45",
+        "text-rose-200"
+      );
+
+      if (type === "success") {
+        box.classList.add("bg-emerald-950/75", "border-emerald-500/45", "text-emerald-200");
+      } else if (type === "warning") {
+        box.classList.add("bg-amber-950/75", "border-amber-500/45", "text-amber-200");
+      } else {
+        box.classList.add("bg-rose-950/75", "border-rose-500/45", "text-rose-200");
+      }
+
+      box.innerHTML = messageHtml;
+    }
+
+    /**
+     * Handles RSVP form submission and sends formatted Armenian text to Telegram Bot API.
+     */
+    async function handleRsvpSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("guest-name");
+      const countInput = document.getElementById("guest-count");
+      const statusInput = document.getElementById("guest-status");
+      const noteInput = document.getElementById("guest-note");
+      const submitBtn = document.getElementById("submit-btn");
+      const submitText = document.getElementById("submit-text");
+
+      const guestName = nameInput ? nameInput.value.trim() : "";
+      const guestCount = countInput ? countInput.value : "1 հոգի";
+      const guestStatus = statusInput ? statusInput.value : "Անպայման կմասնակցեմ";
+      const guestNote = noteInput ? noteInput.value.trim() : "";
+
+      if (!guestName) {
+        showFeedback("error", "Խնդրում ենք մուտքագրել Ձեր Անուն Ազգանունը։");
+        return;
+      }
+
+      // Build formatted Armenian message for Telegram
+      const messageText = [
+        "🎖️ *ՆՈՐ ԳՐԱՆՑՈՒՄ — ՍԱՄՎԵԼ ՎԱՐԴԱՆՅԱՆԻ ԲԱՆԱԿԻ ՔԵՖ*",
+        "📅 *Օրը:* 17 հունվար 2027 | 🕒 *Ժամը:* 17:30",
+        "📍 *Վայրը:* Ալգա էլիտ",
+        "━━━━━━━━━━━━━━━━━━━━",
+        `👤 *Անուն Ազգանուն:* ${guestName}`,
+        `👥 *Հյուրերի քանակը:* ${guestCount}`,
+        `📌 *Կարգավիճակ:* ${guestStatus}`,
+        `💬 *Նշում / Մաղթանք:* ${guestNote || "—"}`
+      ].join("\n");
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = "Ուղարկվում է...";
+
+      try {
+        const endpoint = `https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendMessage`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: messageText,
+            parse_mode: "Markdown",
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.description || "Telegram API error");
+        }
+
+        showFeedback(
+          "success",
+          `✅ <strong>Շնորհակալություն, ${guestName}։</strong> Ձեր գրանցումը (${guestCount}) հաջողությամբ ուղարկվեց։ Սպասում ենք Ձեզ հունվարի 17-ին՝ ժամը 17:30-ին, Ալգա էլիտում։`
+        );
+        spawnGoldenSparks();
+        event.target.reset();
+      } catch (err) {
+        console.error("Telegram submission error:", err);
+        showFeedback(
+          "error",
+          "❌ <strong>Չհաջողվեց ուղարկել հաղորդագրությունը։</strong> Ստուգեք ինտերնետ կապը կամ ճիշտ լրացված լինելը <code>TELEGRAM_BOT_TOKEN</code>-ի և <code>TELEGRAM_CHAT_ID</code>-ի։"
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = "Գրանցվել";
+      }
+    }
+
+    // Initialize interactive features on load
+    window.addEventListener("DOMContentLoaded", () => {
+      initAmbientGoldCanvas();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      initScrollReveals();
+      initPortraitTilt();
+
+      // Close map modal when clicking backdrop
+      const mapModal = document.getElementById("map-modal");
+      if (mapModal) {
+        mapModal.addEventListener("click", (e) => {
+          if (e.target === mapModal) {
+            closeMapModal();
+          }
+        });
+      }
+
+      // Close map modal on Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMapModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
